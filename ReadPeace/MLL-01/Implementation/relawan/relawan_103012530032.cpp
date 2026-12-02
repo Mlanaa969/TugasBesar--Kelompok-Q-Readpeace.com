@@ -1,83 +1,125 @@
 #include "../header/relawan.h"
+#include "../header/penugasan.h"
+/* Alfito Maulana_103012530032 */
 
-void createListChild(ListChild &L) {
+void createListParent(ListParent &L){
     L.first = nullptr;
+    L.last = nullptr;
+} 
+
+adrParent createElmparent(Relawan x) {
+    adrParent P = new ElmParent;
+    P->info = x;
+    P->listRelasi.first = nullptr;
+    P->prev = nullptr;
+    P->next = nullptr;
+    return P;
 }
 
-adrChild createElmChild(Kegiatan x) {
-    adrChild C = new ElmChild; 
-    C->info = x;
-    C->next = nullptr;
-    return C;
-}
-
-void insertFirstChild(ListChild &L, adrChild C) {
-    C->next = L.first;
-    L.first = C;
-}
-
-void insertLastChild(ListChild &L, adrChild C) {
+void insertFirstParent(ListParent &L, adrParent P) {
     if (L.first == nullptr) {
-        L.first = C;
+        L.first = P;
+        L.last = P;
     } else {
-        adrChild Q = L.first;
-        while (Q->next != nullptr) {
-            Q = Q->next;
-        }
-        Q->next = C;
+        P->next = L.first; 
+        L.first->prev = P; 
+        L.first = P;
+    } 
+}
+
+void insertLastParent(ListParent &L, adrParent P) {
+    if (L.first == nullptr) {
+        L.first = P;
+        L.last = P;
+    } else {
+        P->prev = L.last; 
+        L.last->next = P; 
+        L.last = P;
     }
 }
 
-void insertAfterChild(ListChild &L, adrChild Prec, adrChild C) {
-    if (Prec != nullptr) {
-        C->next = Prec->next;
-        Prec->next = C;
+void insertAfterParent(ListParent &L, adrParent Prec, adrParent P) {
+    if (prec == L.last) {
+        insertLastParent(L, P);
+    } else {
+        P->next = Prec->next;
+        P->prev = Prec;
+        Prec->next->prev = P;
+        Prec->next = P;
     }
+
 }
 
-void deleteLastChild(ListChild &L, adrChild &C) {
-    C = nullptr;
-    if (L.first != nullptr) {
-        if (L.first->next == nullptr) {
-            C = L.first;
+void deleteFirstParent(ListParent &L, adrParent &P) {
+    P = L.first;
+    if (P != nullptr) {
+        if (L.first == L.last) {
             L.first = nullptr;
+            L.last = nullptr;
         } else {
-            adrChild Q = L.first;
-            while (Q->next->next != nullptr) {
-                Q = Q->next;
-            }
-            C = Q->next;
-            Q->next = nullptr;
+            L.first = L.first->next;
+            L.first->prev = nullptr;
+            P->next = nullptr;
         }
+        hapusSemuaRelasi(P->listRelasi);
     }
 }
 
-void deleteAfterChild(ListChild &L, adrChild Prec, adrChild &C) {
-    C = Prec->next;
-    if (C != nullptr) {
-        Prec->next = C->next;
-        C->next = nullptr;
+void deleteLastParent(ListParent &L, adrParent &P) {
+    P = L.last;
+    if (P != nullptr) {
+        if (L.first == L.last) {
+            L.first = nullptr;
+            L.last = nullptr;
+        } else {
+            L.last = L.last->prev;
+            L.last->next = nullptr;
+            P->prev = nullptr;
+        }
+        hapusSemuaRelasi(P->listRelasi);
     }
 }
 
-adrChild findChild(ListChild L, string idKegiatan) {
-    adrChild C = L.first;
-    while (C != nullptr && C->info.idKegiatan != idKegiatan) {
-        C = C->next;
+void deleteAfterParent(ListParent &L, adrParent Prec, adrParent &P) {
+    P = Prec->next;
+    if (P != nullptr) {
+        if (P == L.last) {
+            L.last = Prec;
+            Prec->next = nullptr;
+        } else {                
+            Prec->next = P->next;
+            P->next->prev = Prec;       
+        }
+        P->next = nullptr;
+        P->prev = nullptr;
+        hapusSemuaRelasi(P->listRelasi);
     }
-    return C;
 }
 
-void showChild(ListChild LC) {
-    adrChild C = LC.first;
-    if (C == nullptr) {
-        cout << "List kegiatan kosong." << endl;
+adrParent findParent(ListParent L, string idRelawan) {
+    adrParent P = L.first;
+    while (P != nullptr && P->info.idRelawan != idRelawan) {
+        P = P->next;
     }
-    while (C != nullptr) {
-        cout << "- [" << C->info.idKegiatan << "] " << C->info.namaKegiatan
-             << " | Lokasi: " << C->info.lokasi
-             << " | Tanggal: " << C->info.tanggal
-             << " | Kategori: " << C->info.kategori << endl;
-        C = C->next;
+    return P;
+}
+
+void showParent(ListParent L) {
+    adrParent P = L.first;
+    if (P == nullptr) {
+        cout << "List relawan kosong." << endl;
+    }
+    while (P != nullptr) {
+        cout << "- [" << P->info.idRelawan << "] " << P->info.nama
+             << " | Alamat: " << P->info.alamat
+             << " | Telp: " << P->info.telepon
+             << " | Keahlian: " << P->info.keahlian << endl;
+        showRelasi(P->listRelasi);
+        P = P->next;
     }
 }
+
+
+     
+        
+    
