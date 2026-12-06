@@ -7,6 +7,7 @@
 #include "kegiatan.h"
 #include "penugasan.h"
 using namespace std;
+/* Alfito Maulana_103012530032 */
 
 
 // menghitung total jam kontribusi seluruh relawan pada satu kegiatan
