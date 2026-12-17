@@ -1,4 +1,4 @@
-#include "../header/kegiatan.h/"
+#include "../../Header/Kegiatan/kegiatan.h"
 /* Alfito Maulana_103012530032 */
 
 void createListChild(ListChild &L) {
@@ -80,5 +80,13 @@ void showChild(ListChild LC) {
              << " | Tanggal: " << C->info.tanggal
              << " | Kategori: " << C->info.kategori << endl;
         C = C->next;
+    }
+}
+
+void deleteFirstChild(ListChild &L, adrChild &C) {
+    C = L.first;
+    if (C != nullptr) {
+        L.first = C->next;
+        C->next = nullptr;
     }
 }

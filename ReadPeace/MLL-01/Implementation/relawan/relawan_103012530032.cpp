@@ -1,5 +1,5 @@
-#include "../header/relawan.h"
-#include "../header/penugasan.h"
+#include "../../Header/Kegiatan/kegiatan.h"
+#include "../../Header/Penugasan/penugasan.h"
 /* Alfito Maulana_103012530032 */
 
 void createListParent(ListParent &L){
@@ -7,7 +7,7 @@ void createListParent(ListParent &L){
     L.last = nullptr;
 } 
 
-adrParent createElmparent(Relawan x) {
+adrParent createElmParent(Relawan x) {
     adrParent P = new ElmParent;
     P->info = x;
     P->listRelasi.first = nullptr;
@@ -39,7 +39,7 @@ void insertLastParent(ListParent &L, adrParent P) {
 }
 
 void insertAfterParent(ListParent &L, adrParent Prec, adrParent P) {
-    if (prec == L.last) {
+    if (Prec == L.last) {
         insertLastParent(L, P);
     } else {
         P->next = Prec->next;

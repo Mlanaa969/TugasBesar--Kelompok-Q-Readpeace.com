@@ -75,7 +75,7 @@ void hapusRelasiKeChild(ListParent &LP, adrChild C);
 /* I.S. LP sembarang, C adalah alamat child yang akan dihapus
    F.S. semua relasi pada semua parent yang valChild-nya = C dihapus */
 
-   i
+   
 adrRelasi findRelasi(ListRelasi L, string idPenugasan);
 /* I.S. L mungkin kosong
    F.S. mengembalikan alamat relasi dengan idPenugasan tersebut, NULL jika tidak ada */
